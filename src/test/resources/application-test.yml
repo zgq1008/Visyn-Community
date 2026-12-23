@@ -1,0 +1,19 @@
+# Local fixtures for Spring context tests. No cloud operations are invoked.
+spring:
+  datasource:
+    password: unused
+  data:
+    redis:
+      password: unused
+  rabbitmq:
+    password: unused
+    listener:
+      simple:
+        auto-startup: false
+cos:
+  client:
+    host: https://images.example.invalid
+    region: ap-shanghai
+    bucket: test-1000000000
+    secret-id: test-only
+    secret-key: test-only

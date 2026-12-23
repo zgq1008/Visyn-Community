@@ -1,0 +1,42 @@
+package com.telus.visyn.model.dto.space;
+
+import com.telus.visyn.common.PageRequest;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+
+import java.io.Serializable;
+
+/**
+ * 空间分页查询请求
+ */
+@EqualsAndHashCode(callSuper = true)//调用父类的equals和hashCode方法
+@Data
+public class SpaceQueryRequest extends PageRequest implements Serializable {
+
+    /**
+     * id
+     */
+    private Long id;
+
+    /**
+     * 用户 id
+     */
+    private Long userId;
+
+    /**
+     * 空间名称
+     */
+    private String spaceName;
+
+    /**
+     * 空间级别：0-普通版 1-专业版 2-旗舰版
+     */
+    private Integer spaceLevel;
+
+    /**
+     * 空间类型 0-个人空间 1-团队空间
+     */
+    private Integer spaceType;
+
+    private static final long serialVersionUID = 1L;
+}

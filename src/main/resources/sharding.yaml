@@ -1,0 +1,40 @@
+databaseName: logic_db
+
+mode:
+  type: Standalone
+  repository:
+    type: Memory
+
+dataSources:
+  Visyn:
+    dataSourceClassName: com.zaxxer.hikari.HikariDataSource
+    driverClassName: com.mysql.cj.jdbc.Driver
+    jdbcUrl: "jdbc:mysql://localhost:3306/Visyn?serverTimezone=Asia/Shanghai"
+    username: visyn
+    password: ""  # Set only in a private, external copy before enabling sharding.
+
+rules:
+  # 5.4 起普通表需要显式加载；picture 及其分表由 SHARDING 管理。
+  - !SINGLE
+    tables:
+      - Visyn.user
+      - Visyn.space
+      - Visyn.space_user
+    defaultDataSource: Visyn
+  - !SHARDING
+    tables:
+      picture:
+        actualDataNodes: Visyn.picture
+        tableStrategy:
+          standard:
+            shardingColumn: spaceId
+            shardingAlgorithmName: picture_sharding_algorithm
+    shardingAlgorithms:
+      picture_sharding_algorithm:
+        type: CLASS_BASED
+        props:
+          strategy: STANDARD
+          algorithmClassName: com.telus.visyn.manager.sharding.PictureShardingAlgorithm
+
+props:
+  sql-show: true

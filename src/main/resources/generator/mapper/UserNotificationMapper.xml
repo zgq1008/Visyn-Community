@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.telus.visyn.mapper.UserNotificationMapper">
+
+    <resultMap id="BaseResultMap" type="com.telus.visyn.model.entity.UserNotification">
+            <id property="id" column="id" />
+            <result property="recipientId" column="recipientId" />
+            <result property="actorId" column="actorId" />
+            <result property="type" column="type" />
+            <result property="title" column="title" />
+            <result property="content" column="content" />
+            <result property="bizType" column="bizType" />
+            <result property="bizId" column="bizId" />
+            <result property="dataJson" column="dataJson" />
+            <result property="isRead" column="isRead" />
+            <result property="readTime" column="readTime" />
+            <result property="dedupeKey" column="dedupeKey" />
+            <result property="createTime" column="createTime" />
+            <result property="updateTime" column="updateTime" />
+            <result property="isDelete" column="isDelete" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,recipientId,actorId,type,title,content,
+        bizType,bizId,dataJson,isRead,readTime,
+        dedupeKey,createTime,updateTime,isDelete
+    </sql>
+</mapper>
